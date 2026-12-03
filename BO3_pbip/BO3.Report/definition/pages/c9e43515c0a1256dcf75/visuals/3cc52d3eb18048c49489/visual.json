@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "3cc52d3eb18048c49489",
+  "position": {
+    "x": 24,
+    "y": 1008,
+    "z": 10,
+    "height": 30,
+    "width": 1872,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Associations in these charts describe observed patterns; they do not imply that a condition caused a collision.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#64748B",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

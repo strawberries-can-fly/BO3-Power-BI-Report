@@ -1,0 +1,72 @@
+table Dim_Location
+	lineageTag: f136aabe-7482-4c51-8f4e-568db7a6883f
+
+	column location_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0da11088-fc9a-4731-b0f5-b6c09ceeed86
+		summarizeBy: none
+		sourceColumn: location_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column lsoa_of_accident_location
+		dataType: string
+		lineageTag: ce4f956f-9ec3-43c4-adab-99cf54c26591
+		summarizeBy: none
+		sourceColumn: lsoa_of_accident_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_authority_ons_district
+		dataType: string
+		lineageTag: 4e02011e-0747-45de-80a3-a5016852a36e
+		summarizeBy: none
+		sourceColumn: local_authority_ons_district
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_authority_highway_current
+		dataType: string
+		lineageTag: ef15bb5b-8810-4071-84e1-bb357b56a476
+		summarizeBy: none
+		sourceColumn: local_authority_highway_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column police_force
+		dataType: string
+		lineageTag: c452e414-afd2-45e1-8b47-d6107fa3d0be
+		summarizeBy: none
+		sourceColumn: police_force
+
+		annotation SummarizationSetBy = Automatic
+
+	column urban_or_rural_area
+		dataType: string
+		lineageTag: 9e0672a3-b29e-428b-bf4d-378d7be514b6
+		summarizeBy: none
+		sourceColumn: urban_or_rural_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_type = SWITCH(VALUE(Dim_Location[urban_or_rural_area]),1,"Urban",2,"Rural","Unallocated")
+		dataType: string
+		lineageTag: afffb8fc-5698-4f18-b3d3-7dec7373ef86
+
+	column police_force_name = SWITCH(VALUE(Dim_Location[police_force]),1,"Metropolitan Police",3,"Cumbria",4,"Lancashire",5,"Merseyside",6,"Greater Manchester",7,"Cheshire",10,"Northumbria",11,"Durham",12,"North Yorkshire",13,"West Yorkshire",14,"South Yorkshire",16,"Humberside",17,"Cleveland",20,"West Midlands",21,"Staffordshire",22,"West Mercia",23,"Warwickshire",30,"Derbyshire",31,"Nottinghamshire",32,"Lincolnshire",33,"Leicestershire",34,"Northamptonshire",35,"Cambridgeshire",36,"Norfolk",37,"Suffolk",40,"Bedfordshire",41,"Hertfordshire",42,"Essex",43,"Thames Valley",44,"Hampshire",45,"Surrey",46,"Kent",47,"Sussex",48,"City of London",50,"Devon and Cornwall",52,"Avon and Somerset",53,"Gloucestershire",54,"Wiltshire",55,"Dorset",60,"North Wales",61,"Gwent",62,"South Wales",63,"Dyfed-Powys",91,"Scotland",92,"Scotland",93,"Scotland",94,"Scotland",95,"Scotland",96,"Scotland",97,"Scotland",98,"Scotland",99,"Scotland","Other")
+		dataType: string
+		lineageTag: 9ed1fa48-6bb9-48d6-bf92-38769f8dbb45
+
+	partition Dim_Location = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("MY-NAVI"),
+				    DW_RoadSafety = Source{[Name="DW_RoadSafety"]}[Data],
+				    dbo_Dim_Location = DW_RoadSafety{[Schema="dbo",Item="Dim_Location"]}[Data]
+				in
+				    dbo_Dim_Location
+
+	annotation PBI_ResultType = Table
+

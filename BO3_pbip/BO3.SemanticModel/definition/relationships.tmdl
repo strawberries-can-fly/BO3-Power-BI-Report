@@ -1,0 +1,76 @@
+relationship 1c5ccf81-6bd1-4281-ad91-f64c93c40050
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.full_date
+	toColumn: LocalDateTable_928d51f1-f2b3-40e9-8a15-19809a1bbb8c.Date
+
+relationship 277b6475-b1dc-499c-8d2d-8f1c7adf5ede
+	fromColumn: Dim_Time.date_key
+	toColumn: Dim_Date.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship da064c5c-1f29-42c5-a7f3-6ef971c4a29a
+	fromColumn: Fact_Casualty.conditions_key
+	toColumn: Dim_Conditions.conditions_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0d10950a-c2eb-4eb5-85af-7344fad81f4f
+	fromColumn: Fact_Casualty.location_key
+	toColumn: Dim_Location.location_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2c5477c3-ae7a-40f5-9ead-133b491e7db2
+	fromColumn: Fact_Casualty.road_key
+	toColumn: Dim_Road.road_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 17fe13a2-7168-46d7-93fd-193abf617941
+	fromColumn: Fact_Casualty.severity_key
+	toColumn: Dim_Severity.severity_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship edab18d0-65e3-4584-84e4-263a9ae64dae
+	fromColumn: Fact_Casualty.time_key
+	toColumn: Dim_Time.time_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0ab12713-469c-4c35-9665-ef8c4f8f1cc6
+	fromColumn: Fact_Collision.conditions_key
+	toColumn: Dim_Conditions.conditions_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 826a41bf-b7f8-46f8-ad02-4c5cad859a1f
+	fromColumn: Fact_Collision.location_key
+	toColumn: Dim_Location.location_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 070e227f-8dcc-4fd5-9ebb-bdb16bfb453b
+	fromColumn: Fact_Collision.road_key
+	toColumn: Dim_Road.road_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 68f3a2ef-18fc-46bf-b809-f158e0d5e935
+	fromColumn: Fact_Collision.severity_key
+	toColumn: Dim_Severity.severity_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship bba6544a-a2fe-4385-b5e4-8a283ef62fd7
+	fromColumn: Fact_Collision.time_key
+	toColumn: Dim_Time.time_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 023f5756-884b-43d9-955b-885ff7414cee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Forecast_Monthly.month_start
+	toColumn: LocalDateTable_88ae7ddc-583b-4fdd-a7bf-687c60e07bed.Date
+

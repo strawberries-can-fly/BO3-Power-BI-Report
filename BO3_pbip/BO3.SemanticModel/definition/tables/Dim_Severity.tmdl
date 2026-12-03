@@ -1,0 +1,48 @@
+table Dim_Severity
+	lineageTag: 32493633-b570-4958-a353-840e15195509
+
+	column severity_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1724c94f-029b-4ea5-b3c9-f9afc10af245
+		summarizeBy: none
+		sourceColumn: severity_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity_code
+		dataType: string
+		lineageTag: 3e173b07-c15b-4ff0-9c41-967fc1ddafba
+		summarizeBy: none
+		sourceColumn: severity_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity_label
+		dataType: string
+		lineageTag: b701108d-e427-4809-b6fa-f4d42389aa0b
+		summarizeBy: none
+		sourceColumn: severity_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column injury_based_flag
+		dataType: string
+		lineageTag: b637e09f-8e00-4843-aeb2-915e1dba1883
+		summarizeBy: none
+		sourceColumn: injury_based_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Severity = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("MY-NAVI"),
+				    DW_RoadSafety = Source{[Name="DW_RoadSafety"]}[Data],
+				    dbo_Dim_Severity = DW_RoadSafety{[Schema="dbo",Item="Dim_Severity"]}[Data]
+				in
+				    dbo_Dim_Severity
+
+	annotation PBI_ResultType = Table
+

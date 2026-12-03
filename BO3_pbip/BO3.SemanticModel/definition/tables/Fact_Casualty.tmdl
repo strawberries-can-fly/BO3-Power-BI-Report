@@ -1,0 +1,149 @@
+table Fact_Casualty
+	lineageTag: 64800109-91bd-43bd-8a42-ca073b582d90
+
+	column collision_index
+		dataType: string
+		lineageTag: 49aed1bf-9eaf-46e4-bc52-1b9546fbe303
+		summarizeBy: none
+		sourceColumn: collision_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column casualty_reference
+		dataType: string
+		lineageTag: af0c56c0-e652-428a-9d70-143e7e0b11f0
+		summarizeBy: none
+		sourceColumn: casualty_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_reference
+		dataType: string
+		lineageTag: b7762bf8-3c8d-49b4-940b-9ef2ecf393cb
+		summarizeBy: none
+		sourceColumn: vehicle_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 24c412f4-b955-4597-a858-1bbf4ca62754
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b7395ef-7901-4db1-b341-a67d46f2d4cb
+		summarizeBy: none
+		sourceColumn: location_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column road_key
+		dataType: int64
+		formatString: 0
+		lineageTag: da0e6bfe-a1cf-46bc-8e7e-ef4f52fd70da
+		summarizeBy: none
+		sourceColumn: road_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column conditions_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f40fe54-4465-4137-bc77-3f1c97123374
+		summarizeBy: none
+		sourceColumn: conditions_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity_key
+		dataType: int64
+		formatString: 0
+		lineageTag: de1a4851-3ea0-485b-b610-a186981e948b
+		summarizeBy: none
+		sourceColumn: severity_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column casualty_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 650ec582-0a86-44dd-bab3-e1f908ae1d59
+		summarizeBy: sum
+		sourceColumn: casualty_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column position_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ffc346df-829e-47da-88ea-e100e393c82b
+		summarizeBy: sum
+		sourceColumn: position_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column casualty_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c3119f5-edd2-4884-9f1f-631170e77b38
+		summarizeBy: sum
+		sourceColumn: casualty_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_of_casualty
+		dataType: int64
+		formatString: 0
+		lineageTag: f73e93eb-a904-4196-909c-982559f0d964
+		summarizeBy: sum
+		sourceColumn: age_of_casualty
+
+		annotation SummarizationSetBy = Automatic
+
+	column casualty_adjusted_severity_serious
+		dataType: double
+		lineageTag: 52b4707f-70fd-4d83-8cf8-e941343762a8
+		summarizeBy: sum
+		sourceColumn: casualty_adjusted_severity_serious
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column casualty_adjusted_severity_slight
+		dataType: double
+		lineageTag: 5714f371-4eab-4adf-9956-7bdba4733326
+		summarizeBy: sum
+		sourceColumn: casualty_adjusted_severity_slight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_covid_year
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a0e543ca-a7c8-4a26-9f25-146260db777a
+		summarizeBy: none
+		sourceColumn: is_covid_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Casualty = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("MY-NAVI"),
+				    DW_RoadSafety = Source{[Name="DW_RoadSafety"]}[Data],
+				    dbo_Fact_Casualty = DW_RoadSafety{[Schema="dbo",Item="Fact_Casualty"]}[Data]
+				in
+				    dbo_Fact_Casualty
+
+	annotation PBI_ResultType = Table
+

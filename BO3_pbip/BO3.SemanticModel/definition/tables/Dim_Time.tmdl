@@ -1,0 +1,59 @@
+table Dim_Time
+	lineageTag: becb0ec5-31ce-4941-93e7-1bb6e75ccdfa
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6aad2c9e-5f9d-42c6-a211-fdf80c82c7be
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 48ba9536-3d4a-429a-a062-e09ca20f7ad2
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 8da55bcf-98cb-41fd-8249-088ca135eb3b
+		summarizeBy: sum
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column minute
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e4a5789-4a97-40eb-9068-12623dcfe82a
+		summarizeBy: sum
+		sourceColumn: minute
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_band
+		dataType: string
+		lineageTag: 2042fcbf-5219-4587-9ae0-fb330fe6c6e2
+		summarizeBy: none
+		sourceColumn: time_band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Time = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("MY-NAVI"),
+				    DW_RoadSafety = Source{[Name="DW_RoadSafety"]}[Data],
+				    dbo_Dim_Time = DW_RoadSafety{[Schema="dbo",Item="Dim_Time"]}[Data]
+				in
+				    dbo_Dim_Time
+
+	annotation PBI_ResultType = Table
+

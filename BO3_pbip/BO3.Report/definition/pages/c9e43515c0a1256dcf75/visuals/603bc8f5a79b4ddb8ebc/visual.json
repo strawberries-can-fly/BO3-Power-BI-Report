@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "603bc8f5a79b4ddb8ebc",
+  "position": {
+    "x": 1284,
+    "y": 770,
+    "z": 9,
+    "height": 115,
+    "width": 612,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Year-on-year cards compare the selected year with its previous year. BO3 warehouse coverage is 2020-2024.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#64748B",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

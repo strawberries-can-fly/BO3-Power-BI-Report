@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "b9c0e0a0603c489c8067",
+  "position": {
+    "x": 24,
+    "y": 955,
+    "z": 7,
+    "height": 70,
+    "width": 1872,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Method: forecast_bo3.py uses SARIMA with AIC selection and a COVID-period dummy. Data ends Dec 2024, so the 12-month horizon is Jan-Dec 2025; as of 2026, treat it as historical validation, not a future operational forecast. Refresh with current data before planning. MAPE <10% is a proposed target, not a guarantee.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#64748B",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

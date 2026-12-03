@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "9de17db813064106afa7",
+  "position": {
+    "x": 24,
+    "y": 1008,
+    "z": 7,
+    "height": 30,
+    "width": 1872,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Unknown and sentinel codes are retained as Unknown; they are not treated as measured values.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#64748B",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

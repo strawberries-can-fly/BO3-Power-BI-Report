@@ -1,0 +1,20 @@
+{
+  "name": "RoadSafety",
+  "dataColors": [
+    "#C2255C",
+    "#64748B",
+    "#94A3B8",
+    "#CBD5E1",
+    "#8E1B47",
+    "#EC6A9C",
+    "#475569",
+    "#E2E8F0"
+  ],
+  "background": "#F3F5F8",
+  "foreground": "#273244",
+  "tableAccent": "#C2255C",
+  "maximum": "#C2255C",
+  "center": "#94A3B8",
+  "minimum": "#E2E8F0",
+  "neutral": "#CBD5E1"
+}

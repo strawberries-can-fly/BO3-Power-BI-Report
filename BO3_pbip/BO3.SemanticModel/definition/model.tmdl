@@ -1,0 +1,30 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Conditions","Dim_Date","Dim_Location","Dim_Road","Dim_Severity","Dim_Time","Fact_Casualty","Fact_Collision","Forecast_Monthly"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Conditions
+ref table Dim_Date
+ref table DateTableTemplate_3fa57621-01af-4894-bcf5-95f9fb33c9ee
+ref table LocalDateTable_928d51f1-f2b3-40e9-8a15-19809a1bbb8c
+ref table Dim_Location
+ref table Dim_Road
+ref table Dim_Severity
+ref table Dim_Time
+ref table Fact_Casualty
+ref table Fact_Collision
+ref table Forecast_Monthly
+ref table LocalDateTable_88ae7ddc-583b-4fdd-a7bf-687c60e07bed
+
+ref cultureInfo fr-FR
+

@@ -1,0 +1,77 @@
+table Dim_Conditions
+	lineageTag: d9e6a581-1668-4046-b028-d85c3e538a23
+
+	column conditions_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d6cac8a4-6a56-4ac1-bca3-fb57f54d4f95
+		summarizeBy: none
+		sourceColumn: conditions_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column light_conditions
+		dataType: string
+		lineageTag: 65d556e4-9d72-410f-881f-74fde73e290b
+		summarizeBy: none
+		sourceColumn: light_conditions
+
+		annotation SummarizationSetBy = Automatic
+
+	column weather_conditions
+		dataType: string
+		lineageTag: c6180556-41ae-4882-a7cd-dfd1fa057c8d
+		summarizeBy: none
+		sourceColumn: weather_conditions
+
+		annotation SummarizationSetBy = Automatic
+
+	column road_surface_conditions
+		dataType: string
+		lineageTag: 9eaafc64-147a-4d9e-855f-3af9714bc995
+		summarizeBy: none
+		sourceColumn: road_surface_conditions
+
+		annotation SummarizationSetBy = Automatic
+
+	column carriageway_hazards
+		dataType: string
+		lineageTag: 043672cb-bced-41c2-b463-1903985a83bf
+		summarizeBy: none
+		sourceColumn: carriageway_hazards
+
+		annotation SummarizationSetBy = Automatic
+
+	column special_conditions_at_site
+		dataType: string
+		lineageTag: f5306a3a-0352-4d5f-a6eb-d6aae7ac1a2f
+		summarizeBy: none
+		sourceColumn: special_conditions_at_site
+
+		annotation SummarizationSetBy = Automatic
+
+	column light_label = SWITCH(VALUE(Dim_Conditions[light_conditions]),1,"Daylight",4,"Darkness - lights lit",5,"Darkness - lights unlit",6,"Darkness - no lighting",7,"Darkness - lighting unknown","Unknown")
+		dataType: string
+		lineageTag: e145ab2a-ac7b-4fba-beae-9f0e9ef27676
+		sortByColumn: light_conditions
+
+	column weather_label = SWITCH(VALUE(Dim_Conditions[weather_conditions]),1,"Fine",2,"Raining",3,"Snowing",4,"Fine + high winds",5,"Raining + high winds",6,"Snowing + high winds",7,"Fog or mist",8,"Other","Unknown")
+		dataType: string
+		lineageTag: ef96d0b5-b0b1-4c1f-b1b5-bac4d3ea5fc0
+
+	column surface_label = SWITCH(VALUE(Dim_Conditions[road_surface_conditions]),1,"Dry",2,"Wet or damp",3,"Snow",4,"Frost or ice",5,"Flood over 3cm","Unknown")
+		dataType: string
+		lineageTag: d94cb63c-aab8-47f8-b5b4-9f87b65cd6c2
+
+	partition Dim_Conditions = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("MY-NAVI"),
+				    DW_RoadSafety = Source{[Name="DW_RoadSafety"]}[Data],
+				    dbo_Dim_Conditions = DW_RoadSafety{[Schema="dbo",Item="Dim_Conditions"]}[Data]
+				in
+				    dbo_Dim_Conditions
+
+	annotation PBI_ResultType = Table
+
